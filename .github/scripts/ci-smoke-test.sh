@@ -8,8 +8,8 @@ run() { docker run --rm --entrypoint "" "$image" "$@"; }
 
 run uname -m
 run php -v
-run php -m | grep -qx pcov
-run php -m | grep -qx sockets
+run php -m | grep -x pcov > /dev/null
+run php -m | grep -x sockets > /dev/null
 run composer --version
 run node --version
 run bun --version
