@@ -11,7 +11,7 @@
 
 ARG PHP_VERSION=8.5
 # ServerSideUp release, kept equal to src/Dockerfile (update-base-image bumps both).
-ARG SERVERSIDEUP_VERSION='v5.2.5'
+ARG SERVERSIDEUP_VERSION='v5.2.9'
 
 FROM serversideup/php:${PHP_VERSION}-cli-trixie-${SERVERSIDEUP_VERSION}
 

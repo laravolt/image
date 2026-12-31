@@ -38,9 +38,23 @@ trap 'docker rm -f "$cid" > /dev/null' EXIT
 for _ in $(seq 1 30); do
   if curl -fsS http://127.0.0.1:8080/healthcheck; then
     echo
-    exit 0
+    healthy=1
+    break
   fi
   sleep 1
 done
-docker logs "$cid"
-exit 1
+if [ -z "${healthy:-}" ]; then
+  docker logs "$cid"
+  exit 1
+fi
+
+# PHP files under /storage never run, whatever the case of the extension
+# (GHSA-j2mq-qvfx-27jw).
+docker exec "$cid" sh -c 'mkdir -p /var/www/html/public/storage && cd /var/www/html/public/storage && for f in a.php b.PHP c.Php; do echo "<?php echo 6*7;" > "$f"; done'
+for path in a.php b.PHP c.Php b.PHP/x b.PHP/x.jpg; do
+  status=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080/storage/$path")
+  if [ "$status" != 403 ]; then
+    echo "/storage/$path answered $status, expected 403"
+    exit 1
+  fi
+done
