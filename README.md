@@ -37,7 +37,7 @@ The dev image adds Bun and Xdebug. Xdebug is off by default; turn it on with `XD
 ### Production
 
 ```dockerfile
-FROM laravoltdev/image:php8.5-prod-v2.0.0
+FROM laravoltdev/image:php8.5-prod-v2.2.1
 
 COPY --chown=www-data:www-data . /var/www/html
 RUN composer install --no-dev --optimize-autoloader
